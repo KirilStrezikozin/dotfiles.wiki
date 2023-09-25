@@ -99,7 +99,14 @@ cd yay-git
 makepkg -si
 yay -Suy
 
-yay -S hyprland-nvidia hyprland-nvidia-git nvidia-dms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git
+yay -S hyprland-nvidia nvidia-dms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct
+# next follow: https://wiki.hyprland.org/Nvidia/
+
+# Hyprland
+# Windows entry might have been removed from grub.
+# Readd it using:
+# mount /dev/sda2 /efi
+# sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 ## Ubuntu
