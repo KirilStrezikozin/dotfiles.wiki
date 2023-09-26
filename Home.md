@@ -99,14 +99,19 @@ cd yay-git
 makepkg -si
 yay -Suy
 
-yay -S hyprland-nvidia nvidia-dms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct
+yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct pipewire xdg-desktop-portal-hyprland-git
 # next follow: https://wiki.hyprland.org/Nvidia/
+
+# yay -S mesa (if not installed)
 
 # Hyprland
 # Windows entry might have been removed from grub.
 # Readd it using:
 # mount /dev/sda2 /efi
 # sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+bash <(curl -L https://nixos.org/nix/install) --daemon
+nix-shell -p nix-info --run "nix-info -m"
 ```
 
 ## Ubuntu
