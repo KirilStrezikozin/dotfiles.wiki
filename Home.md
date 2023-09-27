@@ -99,7 +99,7 @@ cd yay-git
 makepkg -si
 yay -Suy
 
-yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct pipewire xdg-desktop-portal-hyprland-git
+yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct pipewire xdg-desktop-portal-hyprland-git llvm
 # next follow: https://wiki.hyprland.org/Nvidia/
 
 # yay -S mesa (if not installed)
@@ -109,6 +109,7 @@ yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvi
 # Readd it using:
 # mount /dev/sda2 /efi
 # sudo grub-mkconfig -o /boot/grub/grub.cfg
+# Or add a custom entry in /etc/grub.d/
 
 bash <(curl -L https://nixos.org/nix/install) --daemon
 nix-shell -p nix-info --run "nix-info -m"
