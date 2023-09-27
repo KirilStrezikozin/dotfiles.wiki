@@ -99,7 +99,7 @@ cd yay-git
 makepkg -si
 yay -Suy
 
-yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct pipewire xdg-desktop-portal-hyprland-git llvm
+yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt5ct pipewire xdg-desktop-portal-hyprland-git llvm mesa mesa-utils
 # next follow: https://wiki.hyprland.org/Nvidia/
 
 # yay -S mesa (if not installed)
