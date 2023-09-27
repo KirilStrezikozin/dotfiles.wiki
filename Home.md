@@ -113,6 +113,12 @@ yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvi
 
 bash <(curl -L https://nixos.org/nix/install) --daemon
 nix-shell -p nix-info --run "nix-info -m"
+
+# /run/opengl-driver/ dir might not have been created, run:
+sudo ln -s /usr/lib/dri /run/opengl-driver/lib/dri
+
+nix-env --install brave
+nix-env --install spotify
 ```
 
 ## Ubuntu
