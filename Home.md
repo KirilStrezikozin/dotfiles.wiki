@@ -109,6 +109,12 @@ systemctl enable lightdm.service
 # unzip YourFont.zip -d ~/.local/share/fonts/nerd-fonts/
 # fc-cache ~/.local/share/fonts/
 
+# set kitty font, for example, in ~/.config/kitty/kitty.conf:
+# Font
+# font_family DejaVuSansM Nerd Font Mono
+# bold_font DejaVuSansM Nerd Font Mono Bold
+# bold_italic_font DejaVuSansM Nerd Font Mono Oblique
+
 # install user applications
 yay -S brave-browser spotblock-rs spicetify-cli spotify
 
