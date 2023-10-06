@@ -30,12 +30,9 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 hwclock --systohc
 
-pacman -S neovim git openssh networkmanager wpa_supplicant wireless_tools netctl dialog grub efibootmgr dosftools os-prober mtools base-devel
+pacman -S base-devel neovim git networkmanager grub efibootmgr
 
-systemctl enable sshd
 systemctl enable NetworkManager
-systemctl enable dialog
-
 
 # nvim /etc/mkinitcpio.conf
 # mkinitcpio -p linux
@@ -45,28 +42,31 @@ nvim /etc/locale.gen
 locale-gen
 
 passwd
-useradd -m -g users -G wheel kemplerart
+useradd -m -G wheel kemplerart
 passwd kemplerart
 
-# which sudo
-# pacman -S sudo
 EDITOR=nvim visudo
 # uncomment: %wheel ALL=(ALL) ALL
 
 mkdir /boot/efi
 mount /dev/sda2 /boot/efi
 
-grub-install --target=x86_64-efi --efi-directory=/mnt/efi --bootloader-id=GRUB --recheck
+grub-install --target=x86_64-efi --efi-directory=/mnt/efi --bootloader-id=archgrub --recheck
 
-# ln -l /boot/grub
+# ls -l /boot/grub
 # mkdir /boot/grub/locale
 cp /usr/share/locale/en\@quot/LC_MESSAGES/grub.mo /boot/grub/locale/en.mo
 
-# enable os-prober in grub config
-nvim /etc/default/grub
+# enable os-prober in grub config (if installed; os-prober will require a Windows EFI partition mounted first)
+# nvim /etc/default/grub
+# or add a custom entry in grub.d/40_custom. For example:
+
+# menuentry "Windows 11" --hotkey=w {
+# 	 search --fs-uuid --no-floppy --set=root EC6C-3AFC
+# 	 chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+# }
 
 grub-mkconfig -o /boot/grub/grub.cfg
-# other OS may be detected
 
 exit
 umount -a
@@ -85,10 +85,8 @@ cat /etc/hostname
 nvim /etc/hosts
 # add the following to the hosts file:
 # 127.0.0.1 hostname
-# 127.0.1.1 kemplerartonarchlinux
+# 127.0.1.1 archkempler
 hostnamectl
-
-# pacman -S intel-ucode nvidia
 
 # connect to wifi
 nmcli device wifi connect Network password Password
@@ -99,26 +97,24 @@ cd yay-git
 makepkg -si
 yay -Suy
 
-yay -S hyprland-nvidia nvidia-dkms hyprland-nvidia-hidpi-git nvidia-settigns nvidia-utils libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland llvm mesa mesa-utils mako
-# next follow: https://wiki.hyprland.org/Nvidia/
+# hyprland + required packages (note that I use nvidia GPU)
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm ttf-ibm-plex
 
-# yay -S mesa (if not installed)
+# configure lightdm
+# enble autologin: https://wiki.archlinux.org/title/LightDM#Enabling_autologin
+systemctl enable lightdm.service
 
-# Hyprland
-# Windows entry might have been removed from grub.
-# Readd it using:
-# mount /dev/sda2 /efi
-# sudo grub-mkconfig -o /boot/grub/grub.cfg
-# Or add a custom entry in /etc/grub.d/
+# install nerf font of your choice, execute:
+# mkdir ~/.local/share/fonts/nerd-fonts
+# unzip YourFont.zip -d ~/.local/share/fonts/nerd-fonts/
+# fc-cache ~/.local/share/fonts/
 
-bash <(curl -L https://nixos.org/nix/install) --daemon
-nix-shell -p nix-info --run "nix-info -m"
+# install user applications
+yay -S brave-browser spotblock-rs spicetify-cli spotify
 
-# /run/opengl-driver/ dir might not have been created, run:
-sudo ln -s /usr/lib/dri /run/opengl-driver/lib/dri
-
-nix-env --install brave
-nix-env --install spotify
+# nix package manager install (if needed)
+# bash <(curl -L https://nixos.org/nix/install) --daemon
+# nix-shell -p nix-info --run "nix-info -m"
 ```
 
 ## Ubuntu
