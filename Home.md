@@ -30,7 +30,12 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 hwclock --systohc
 
-pacman -S base-devel neovim git networkmanager grub efibootmgr
+pacman -S base-devel neovim git networkmanager-iwd grub efibootmgr irqbalance
+
+systemctl enable irqbalance.service
+
+# pacman -Rs wpa_supplicant (if installed)
+# (follow https://iwd.wiki.kernel.org/networkmanager#converting_network_profiles to configure iwd and probably convert network profiles)
 
 systemctl enable NetworkManager
 
@@ -98,11 +103,12 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm ttf-ibm-plex
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload ttf-ibm-plex
 
 # configure lightdm
 # enble autologin: https://wiki.archlinux.org/title/LightDM#Enabling_autologin
 systemctl enable lightdm.service
+systemctl enable preload.service
 
 # install nerf font of your choice, execute:
 # mkdir ~/.local/share/fonts/nerd-fonts
@@ -116,7 +122,7 @@ systemctl enable lightdm.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S brave-browser spotblock-rs spicetify-cli spotify
+yay -S brave-browser spicetify-cli spotify
 
 # nix package manager install (if needed)
 # bash <(curl -L https://nixos.org/nix/install) --daemon
