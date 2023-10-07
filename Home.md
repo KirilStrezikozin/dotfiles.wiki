@@ -101,7 +101,7 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip ttf-ibm-plex
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip ttf-ibm-plex thunar hyprpaper hyprpicker
 
 # configure lightdm
 # enble autologin: https://wiki.archlinux.org/title/LightDM#Enabling_autologin
@@ -120,7 +120,7 @@ systemctl enable preload.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S brave-browser spicetify-cli spotify telegram-desktop
+yay -S thunar brave-browser spicetify-cli spotify telegram-desktop
 
 # nix package manager install (if needed)
 # bash <(curl -L https://nixos.org/nix/install) --daemon
