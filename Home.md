@@ -71,6 +71,8 @@ cp /usr/share/locale/en\@quot/LC_MESSAGES/grub.mo /boot/grub/locale/en.mo
 # 	 chainloader /EFI/Microsoft/Boot/bootmgfw.efi
 # }
 
+# maybe faster boot times with: https://github.com/Th3Whit3Wolf/Faster-Arch/tree/master
+
 grub-mkconfig -o /boot/grub/grub.cfg
 
 exit
