@@ -30,13 +30,9 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 hwclock --systohc
 
-pacman -S base-devel neovim git networkmanager-iwd grub efibootmgr irqbalance
+pacman -S base-devel neovim git networkmanager grub efibootmgr irqbalance
 
 systemctl enable irqbalance.service
-
-# pacman -Rs wpa_supplicant (if installed)
-# (follow https://iwd.wiki.kernel.org/networkmanager#converting_network_profiles to configure iwd and probably convert network profiles)
-
 systemctl enable NetworkManager
 
 # nvim /etc/mkinitcpio.conf
@@ -124,7 +120,7 @@ systemctl enable preload.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S brave-browser spicetify-cli spotify
+yay -S brave-browser spicetify-cli spotify telegram-desktop
 
 # nix package manager install (if needed)
 # bash <(curl -L https://nixos.org/nix/install) --daemon
