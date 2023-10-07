@@ -105,14 +105,14 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload ttf-ibm-plex
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct pipewire polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip ttf-ibm-plex
 
 # configure lightdm
 # enble autologin: https://wiki.archlinux.org/title/LightDM#Enabling_autologin
 systemctl enable lightdm.service
 systemctl enable preload.service
 
-# install nerf font of your choice, execute:
+# install nerd font of your choice, execute:
 # mkdir ~/.local/share/fonts/nerd-fonts
 # unzip YourFont.zip -d ~/.local/share/fonts/nerd-fonts/
 # fc-cache ~/.local/share/fonts/
