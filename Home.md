@@ -110,7 +110,7 @@ systemctl --user enable --now pipewire-pulse.socket
 systemctl --user enable --now wireplumber.service
 
 # configure lightdm
-# enble autologin: https://wiki.archlinux.org/title/LightDM#Enabling_autologin
+# enable autologin: https://wiki.archlinux.org/title/LightDM#Enabling_autologin
 systemctl enable lightdm.service
 systemctl enable preload.service
 
