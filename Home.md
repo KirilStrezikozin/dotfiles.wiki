@@ -30,7 +30,7 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 hwclock --systohc
 
-pacman -S base-devel neovim git networkmanager dhcpcd grub efibootmgr irqbalance
+pacman -S base-devel neovim git networkmanager grub efibootmgr irqbalance
 
 systemctl enable irqbalance.service
 systemctl enable NetworkManager
@@ -126,7 +126,11 @@ systemctl enable preload.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S thunar brave-browser spicetify-cli spotify telegram-desktop
+yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord betterdiscord-installer-bin
+
+# may want to change WebCord application name to Discord,
+# nvim /usr/share/applications/webcord.desktop
+# change name=WebCord to name=Discord
 
 # nix package manager install (if needed)
 # bash <(curl -L https://nixos.org/nix/install) --daemon
