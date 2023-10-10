@@ -30,7 +30,7 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 hwclock --systohc
 
-pacman -S base-devel neovim git networkmanager grub efibootmgr irqbalance
+pacman -S base-devel neovim git networkmanager dhcpcd grub efibootmgr irqbalance
 
 systemctl enable irqbalance.service
 systemctl enable NetworkManager
@@ -101,7 +101,7 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex thunar hyprpaper hyprpicker wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex thunar hyprpaper hyprpicker wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev
 
 # to get default output/input pipewire sink/source run:
 # pactl info 
