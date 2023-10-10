@@ -126,7 +126,11 @@ systemctl enable preload.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord betterdiscord-installer-bin
+yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord betterdiscord-installer-bin whatsdesk-bin
+
+# download PureRef.deb package from their official website,
+# install debtap, run sudo debtap -u, run debtap PureRef.deb, then pacman -U extracted_PureRef.tar.xf
+# lastly, configure PureRef via its gui app.
 
 # may want to change WebCord application name to Discord,
 # nvim /usr/share/applications/webcord.desktop
