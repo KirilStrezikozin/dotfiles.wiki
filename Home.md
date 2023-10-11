@@ -126,7 +126,7 @@ systemctl enable preload.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord betterdiscord-installer-bin
+yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord betterdiscord-installer-bin figma-linux
 
 # download PureRef.deb package from their official website,
 # install debtap, run sudo debtap -u, run debtap PureRef.deb, then pacman -U extracted_PureRef.tar.xf
