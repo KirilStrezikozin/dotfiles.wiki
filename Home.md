@@ -128,6 +128,9 @@ systemctl enable preload.service
 # install user applications
 yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux
 
+# theme webcord by firstly downloading a css theme (from betterdiscord library for example, I used midnight).
+# then, run: webcord --add-css-theme. Then choose a theme in via the popped-up file picker.
+
 # download PureRef.deb package from their official website,
 # install debtap, run sudo debtap -u, run debtap PureRef.deb, then pacman -U extracted_PureRef.tar.xf
 # lastly, configure PureRef via its gui app.
