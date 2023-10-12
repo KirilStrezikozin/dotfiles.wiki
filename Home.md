@@ -131,6 +131,9 @@ yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma
 # theme webcord by firstly downloading a css theme (from betterdiscord library for example, I used midnight).
 # then, run: webcord --add-css-theme. Then choose a theme in via the popped-up file picker.
 
+# on /opt/figma-linux/libm.so.6 error when launching figma-linux, this may fix it:
+# sudo rm -rf /opt/figma-linux/libm.so.6
+
 # download PureRef.deb package from their official website,
 # install debtap, run sudo debtap -u, run debtap PureRef.deb, then pacman -U extracted_PureRef.tar.xf
 # lastly, configure PureRef via its gui app.
