@@ -130,6 +130,12 @@ yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma
 
 sudo modprobe v4l2loopback
 
+# zoom may crash without the following edit in ~/.config/zoomus.conf
+# enableWaylandShare=true
+# noSandbox=true
+# xwayland=true
+
+
 # theming thunar: visit https://github.com/catppuccin/gtk for mocha catppuccin theme with maroon accent.
 
 # theme webcord by firstly downloading a css theme (from betterdiscord library for example, I used midnight).
