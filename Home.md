@@ -101,7 +101,7 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks
 
 # to get default output/input pipewire sink/source run:
 # pactl info 
@@ -127,6 +127,8 @@ systemctl enable preload.service
 
 # install user applications
 yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux
+
+# theming thunar: visit https://github.com/catppuccin/gtk for mocha catppuccin theme with maroon accent.
 
 # theme webcord by firstly downloading a css theme (from betterdiscord library for example, I used midnight).
 # then, run: webcord --add-css-theme. Then choose a theme in via the popped-up file picker.
