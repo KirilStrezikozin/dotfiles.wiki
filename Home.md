@@ -126,7 +126,7 @@ systemctl enable preload.service
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
 
 # install user applications
-yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux
+yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms
 
 # theming thunar: visit https://github.com/catppuccin/gtk for mocha catppuccin theme with maroon accent.
 
