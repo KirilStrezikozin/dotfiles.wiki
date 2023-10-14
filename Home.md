@@ -30,7 +30,8 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 hwclock --systohc
 
-pacman -S base-devel neovim git networkmanager grub efibootmgr irqbalance
+pacman -S base-devel neovim git networkmanager grub efibootmgr foot irqbalance
+pacman -Rs kitty
 
 systemctl enable irqbalance.service
 systemctl enable NetworkManager
