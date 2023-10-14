@@ -135,7 +135,6 @@ sudo modprobe v4l2loopback
 # noSandbox=true
 # xwayland=true
 
-
 # theming thunar: visit https://github.com/catppuccin/gtk for mocha catppuccin theme with maroon accent.
 
 # theme webcord by firstly downloading a css theme (from betterdiscord library for example, I used midnight).
@@ -151,6 +150,23 @@ sudo modprobe v4l2loopback
 # may want to change WebCord application name to Discord,
 # nvim /usr/share/applications/webcord.desktop
 # change name=WebCord to name=Discord
+
+# configure git ssh (more info on https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+# check existing ssh keys:
+ls -al ~/.ssh 
+# generate new:
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+# verify creation:
+ls -al ~/.ssh
+# add ssh key to ssh agent:
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/private_key_name_example 
+# copy key
+wl-copy < ~/.ssh/public_key_name_example.pub
+# got to github.com and add a new ssh key.
+# lastly, test ssh connection:
+ssh -T git@github.com 
+
 
 # nix package manager install (if needed)
 # bash <(curl -L https://nixos.org/nix/install) --daemon
