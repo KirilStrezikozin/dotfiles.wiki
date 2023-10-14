@@ -128,6 +128,10 @@ systemctl enable preload.service
 
 # install oh-my-zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+# install powerlevel10k theme
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+# set zsh theme to powerlevel10k/powerlevel10k in ~/.zshrc and then:
+source ~/.zshrc
 
 # install user applications
 yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms zoom obsidian
