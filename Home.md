@@ -102,7 +102,7 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex papirus-icon-theme thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks otf-sora ttf-nerd-fonts-symbols-common otf-firamono-nerd inter-font ttf-fantasque-nerd noto-fonts noto-fonts-emoji ttf-comfortaa ttf-jetbrains-mono-nerd ttf-icomoon-feather ttf-iosevka-nerd adobe-source-code-pro-fonts zsh
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex papirus-icon-theme thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks lxappearance otf-sora ttf-nerd-fonts-symbols-common otf-firamono-nerd inter-font ttf-fantasque-nerd noto-fonts noto-fonts-emoji ttf-comfortaa ttf-jetbrains-mono-nerd ttf-icomoon-feather ttf-iosevka-nerd adobe-source-code-pro-fonts zsh
 
 # to get default output/input pipewire sink/source run:
 # pactl info 
@@ -134,6 +134,11 @@ git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$
 source ~/.zshrc
 # for configuring powerlevel10k, run:
 # p10k configure
+# install zsh plugins
+git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+git clone https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autocomplete
+# add plugins to ~/.zshrc (plugins=(...))
 
 # install user applications
 yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms zoom obsidian
