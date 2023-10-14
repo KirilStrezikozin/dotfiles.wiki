@@ -101,7 +101,7 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex papirus-icon-theme thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks otf-sora ttf-nerd-fonts-symbols-common otf-firamono-nerd inter-font ttf-fantasque-nerd noto-fonts noto-fonts-emoji ttf-comfortaa ttf-jetbrains-mono-nerd ttf-icomoon-feather ttf-iosevka-nerd adobe-source-code-pro-fonts
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex papirus-icon-theme thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks otf-sora ttf-nerd-fonts-symbols-common otf-firamono-nerd inter-font ttf-fantasque-nerd noto-fonts noto-fonts-emoji ttf-comfortaa ttf-jetbrains-mono-nerd ttf-icomoon-feather ttf-iosevka-nerd adobe-source-code-pro-fonts zsh
 
 # to get default output/input pipewire sink/source run:
 # pactl info 
@@ -124,6 +124,9 @@ systemctl enable preload.service
 # font_family DejaVuSansM Nerd Font Mono
 # bold_font DejaVuSansM Nerd Font Mono Bold
 # bold_italic_font DejaVuSansM Nerd Font Mono Oblique
+
+# install oh-my-zsh
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
 # install user applications
 yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms zoom obsidian
