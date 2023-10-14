@@ -132,6 +132,8 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 # set zsh theme to powerlevel10k/powerlevel10k in ~/.zshrc and then:
 source ~/.zshrc
+# for configuring powerlevel10k, run:
+# p10k configure
 
 # install user applications
 yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms zoom obsidian
