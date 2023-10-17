@@ -102,7 +102,7 @@ makepkg -si
 yay -Suy
 
 # hyprland + required packages (note that I use nvidia GPU)
-yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex papirus-icon-theme thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks lxappearance otf-sora ttf-nerd-fonts-symbols-common otf-firamono-nerd inter-font ttf-fantasque-nerd noto-fonts noto-fonts-emoji ttf-comfortaa ttf-jetbrains-mono-nerd ttf-icomoon-feather ttf-iosevka-nerd adobe-source-code-pro-fonts zsh
+yay -S hyprland-nvidia nvidia-dkms libva libva-nvidia-driver-git qt5-wayland qt6-wayland qt5ct polkit-gnome xdg-desktop-portal-hyprland dunst wl-clipboard tldr lightdm preload wget unzip htop ttf-ibm-plex papirus-icon-theme thunar hyprpaper hyprpicker hyprshot wofi pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber qpwgraph cava wev gnome-tweaks lxappearance otf-sora ttf-nerd-fonts-symbols-common otf-firamono-nerd inter-font ttf-fantasque-nerd noto-fonts noto-fonts-emoji ttf-comfortaa ttf-jetbrains-mono-nerd ttf-icomoon-feather ttf-iosevka-nerd adobe-source-code-pro-fonts zsh gtk-layer-shell
 
 # to get default output/input pipewire sink/source run:
 # pactl info 
@@ -150,7 +150,7 @@ sudo modprobe v4l2loopback
 # noSandbox=true
 # xwayland=true
 
-# theming thunar: visit https://github.com/catppuccin/gtk for mocha catppuccin theme with maroon accent.
+# theming thunar: visit https://github.com/catppuccin/gtk for mocha catppuccin theme with maroon accent. Works with catppuccin theme installed using yay.
 
 # theme webcord by firstly downloading a css theme (from betterdiscord library for example, I used midnight).
 # then, run: webcord --add-css-theme. Then choose a theme in via the popped-up file picker.
