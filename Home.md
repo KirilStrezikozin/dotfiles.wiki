@@ -145,8 +145,9 @@ git clone https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-~/
 # add plugins to ~/.zshrc (plugins=(...))
 
 # install user applications
-yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms zoom obsidian parsec-bin clapper gimp libreoffice-still
+yay -S thunar brave-browser spicetify-cli spotify telegram-desktop webcord figma-linux code obs-studio v4l2loopback-dkms zoom obsidian parsec-bin clapper gimp libreoffice-still snapd
 
+sudo ln -s /var/lib/snapd/snap /snap
 sudo modprobe v4l2loopback
 
 # zoom may crash without the following edit in ~/.config/zoomus.conf
