@@ -199,6 +199,14 @@ ssh -T git@github.com
 # nix-shell -p nix-info --run "nix-info -m"
 ```
 
+### Future edits
+
+I will probably use the output of the command below to set up charm.sh tool to select a tmux session at restore to jump into:
+
+```
+awk -F'\t' '$1 == "pane" {print $2}' .local/share/tmux/resurrect/last | sort | uniq
+```
+
 ## Ubuntu
 
 USB WLAN driver install:
