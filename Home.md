@@ -240,9 +240,14 @@ sudo dnf install snapd
 sudo ln -s /var/lib/snapd/snap /snap
 
 # get all available blender versions
-snap blender info
+snap info blender
 # pick up channel name e.g. 2.80/stable
 
 # install blender with snap. Replace 2.80/stable with the desired channel name
 sudo snap install blender --classic --channel=2.80/stable
+
+# install multiple versions of the same package
+sudo snap set system experimental.parallel-instances=true
+# specify a package name e.g. "blender", and your custom name tag after the underscore "_"
+sudo snap install blender_36 --classic --channel=3.6lts/stable
 ```
